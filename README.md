@@ -2,7 +2,7 @@
 
 **Browse it:** <https://uvalawlibrary.github.io/vlw-staff-record/>
 
-A list of everyone printed on the staff of the *Virginia Law Weekly*, the student newspaper of the University of Virginia School of Law, from the paper's mastheads, 1948–2020. It covers 72 volumes and 1,780 issues: 2,420 people in 6,383 posts, by volume and academic year, with the title as printed, a standard title, and a cross-era role.
+A list of everyone printed on the staff of the *Virginia Law Weekly*, the student newspaper of the University of Virginia School of Law, from the paper's mastheads, 1948–2020. It covers 72 volumes and 1,780 issues: 2,399 people in 6,358 posts, by volume and academic year, with the title as printed, a standard title, and a cross-era role.
 
 Compiled by the Arthur J. Morris Law Library.
 
