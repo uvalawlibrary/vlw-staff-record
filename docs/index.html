@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Virginia Law Weekly Staff Record</title>
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #fff; --ink: #18202d; --muted: #5b6676; --rule: #d9dee6;
+  --navy: #1f3557; --accent: #b4521a; --chip: #e9edf3; --soft: #fbeee4;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #12161d; --surface: #1a2029; --ink: #e6eaf0; --muted: #9aa5b5; --rule: #2e3745;
+    --navy: #a9c1e8; --accent: #e8935a; --chip: #252d39; --soft: #33261c; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); }
+header { background: var(--surface); border-bottom: 1px solid var(--rule); padding: 14px 20px 0; }
+h1 { font-size: 20px; margin: 0; }
+header p { margin: 2px 0 10px; color: var(--muted); font-size: 13px; max-width: 900px; }
+nav { display: flex; gap: 2px; flex-wrap: wrap; }
+nav button { font: inherit; font-weight: 500; color: var(--muted); background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 14px; cursor: pointer; }
+nav button[aria-selected=true] { color: var(--ink); border-bottom-color: var(--accent); }
+nav button .n { font: 12px var(--mono); color: var(--muted); margin-left: 5px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); min-height: calc(100vh - 130px); }
+.list { padding: 16px 20px; min-width: 0; }
+.detail { background: var(--surface); border-left: 1px solid var(--rule); padding: 18px 20px; min-width: 0; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin-bottom: 12px; }
+.field { display: flex; flex-direction: column; gap: 3px; }
+.field label { font-size: 12px; color: var(--muted); }
+input, select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 6px 8px; max-width: 100%; }
+input[type=search] { width: 240px; } input[type=number] { width: 100px; } select { max-width: 260px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.chips button { font: inherit; font-size: 13px; border: 1px solid var(--rule); background: var(--surface); color: var(--muted); border-radius: 14px; padding: 3px 11px; cursor: pointer; }
+.chips button[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: var(--surface); }
+.count { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th { text-align: left; font-weight: 600; font-size: 12px; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+td { padding: 7px 10px; border-top: 1px solid var(--rule); vertical-align: top; }
+tbody tr { cursor: pointer; } tbody tr:hover { background: var(--chip); }
+tbody tr.sel { background: var(--soft); }
+td.yr { font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+.pill { display: inline-block; font-size: 12px; border-radius: 10px; padding: 1px 8px; background: var(--chip); color: var(--navy); white-space: nowrap; }
+.muted { color: var(--muted); } .small { font-size: 13px; }
+h2 { font-size: 19px; margin: 0 0 2px; text-wrap: balance; }
+h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 18px 0 6px; }
+ul.plain { list-style: none; margin: 0; padding: 0; } ul.plain li { padding: 5px 0; border-top: 1px solid var(--rule); } ul.plain li:first-child { border-top: 0; }
+.yrs { font-family: var(--mono); font-size: 13px; color: var(--navy); }
+a, button.link { color: var(--navy); }
+button.link { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-align: left; }
+button.more { font: inherit; font-size: 13px; background: none; border: 0; color: var(--navy); cursor: pointer; padding: 6px 0; text-decoration: underline; }
+.mast { border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; margin-top: 10px; }
+.mast .sec { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin: 12px 0 4px; }
+.mast .sec:first-child { margin-top: 0; }
+.mast .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2px 12px; padding: 2px 0; font-size: 14px; }
+.mast .pos { color: var(--muted); }
+.note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+footer { padding: 14px 20px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--rule); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } .detail { border-left: 0; border-top: 1px solid var(--rule); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Virginia Law Weekly Staff Record</h1>
+  <p id="built">Everyone listed on the staff of the <i>Virginia Law Weekly</i>, the student newspaper of the University of Virginia School of Law, from the paper's mastheads, 1948–2020. Loading…</p>
+  <nav id="tabs" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" data-tab="people" aria-selected="true">People<span class="n" id="n-people"></span></button>
+    <button type="button" role="tab" data-tab="issues" aria-selected="false">Issues and mastheads<span class="n" id="n-issues"></span></button>
+    <button type="button" role="tab" data-tab="positions" aria-selected="false">Positions<span class="n" id="n-positions"></span></button>
+  </nav>
+</header>
+<div class="layout">
+  <main class="list">
+    <div id="f-people">
+      <div class="filters">
+        <div class="field"><label for="p-q">Search name</label><input type="search" id="p-q" placeholder="e.g. Ashley"></div>
+        <div class="field"><label for="p-year">On staff in academic year starting</label><input type="number" id="p-year" min="1947" max="2020" placeholder="e.g. 1975"></div>
+        <div class="field"><label for="p-vol">Volume</label><select id="p-vol"><option value="">Any</option></select></div>
+      </div>
+      <div class="chips" id="p-roles" role="group" aria-label="Role"></div>
+    </div>
+    <div id="f-issues" hidden>
+      <div class="filters">
+        <div class="field"><label for="i-vol">Volume</label><select id="i-vol"><option value="">All volumes</option></select></div>
+        <div class="field"><label for="i-q">Search names in mastheads</label><input type="search" id="i-q" placeholder="e.g. Hardy"></div>
+      </div>
+      <div class="chips" id="i-status" role="group" aria-label="Masthead"></div>
+    </div>
+    <div id="f-positions" hidden>
+      <div class="filters">
+        <div class="field"><label for="o-q">Search title</label><input type="search" id="o-q" placeholder="e.g. DICTA"></div>
+      </div>
+      <div class="chips" id="o-roles" role="group" aria-label="Role"></div>
+    </div>
+    <div class="count" id="count" role="status"></div>
+    <div class="tablewrap"><table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></div>
+    <button class="more" id="more" hidden>Show more</button>
+  </main>
+  <aside class="detail" id="detail" aria-live="polite"><p class="muted">Select a row to see details.</p></aside>
+</div>
+<footer>
+  Compiled by the Arthur J. Morris Law Library, University of Virginia School of Law, from the mastheads printed in the <i>Virginia Law Weekly</i>.
+  Mastheads were transcribed by machine (an open-weight vision model) and the names grouped into people by rule, then reviewed; errors remain possible.
+  Names, posts and class years appear as the paper printed them. No copies of the newspaper are published here.
+  Data: <a href="https://github.com/uvalawlibrary/vlw-staff-record">github.com/uvalawlibrary/vlw-staff-record</a>.
+</footer>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const key = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+const ROLES = ["editor-in-chief","senior editor","section editor","associate editor","production","business","staff","columnist / contributor","visual","emeritus","other"];
+const STATUS = {masthead: "Masthead transcribed", none: "No staff printed", parody: "Parody masthead", unknown: "Not located"};
+let P = [], I = [], O = [], byId = {}, issueById = {}, tab = "people", shown = 100, sel = null;
+const f = {proles: new Set(), oroles: new Set(), istatus: new Set()};
+const fmtDate = d => d ? new Date(d + "T12:00:00").toLocaleDateString(undefined, {year: "numeric", month: "short", day: "numeric"}) : "undated";
+const issueDate = id => issueById[id] ? fmtDate(issueById[id].d) : id.replace("vlw-", "");
+
+function chips(el, set, values, labels) {
+  el.innerHTML = values.map(v => `<button type="button" aria-pressed="false" data-v="${esc(v)}">${esc(labels ? labels[v] : v)}</button>`).join("");
+  el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    const v = b.dataset.v; set.has(v) ? set.delete(v) : set.add(v); b.setAttribute("aria-pressed", set.has(v)); shown = 100; render(); });
+}
+
+function personRows() {
+  const q = key($("p-q").value), y = +$("p-year").value, v = +$("p-vol").value;
+  return P.filter(p => (!q || key(p.n + " " + p.v.join(" ")).includes(q))
+    && (!y || p.t.some(t => t[1].split(", ").some(a => +a.slice(0, 4) === y)))
+    && (!v || p.t.some(t => t[0] === v))
+    && (!f.proles.size || p.t.some(t => f.proles.has(t[3]))));
+}
+function issueRows() {
+  const v = +$("i-vol").value, q = key($("i-q").value);
+  return I.filter(i => (!v || i.vol === v) && (!f.istatus.size || f.istatus.has(i.st))
+    && (!q || i.e.some(e => key(e[2]).includes(q))));
+}
+function positionRows() {
+  const q = key($("o-q").value);
+  const g = {};
+  for (const o of O) { if (q && !key(o.p + " " + o.printed).includes(q)) continue; if (f.oroles.size && !f.oroles.has(o.r)) continue;
+    const k = o.p + "|" + o.r; (g[k] ||= {p: o.p, r: o.r, n: 0, y1: 9999, y2: 0, forms: []});
+    g[k].n += o.n; g[k].y1 = Math.min(g[k].y1, +o.y1 || 9999); g[k].y2 = Math.max(g[k].y2, +o.y2 || 0); g[k].forms.push(o.printed); }
+  return Object.values(g).sort((a, b) => b.n - a.n);
+}
+const span = p => { const ys = p.t.flatMap(t => t[1].split(", ")).filter(Boolean).sort(); return ys.length ? (ys[0] === ys.at(-1) ? ys[0] : ys[0].slice(0, 4) + "–" + (+ys.at(-1).slice(0, 4) + 1)) : ""; };
+const topRole = p => { for (const r of ROLES) if (p.t.some(t => t[3] === r)) return r; return ""; };
+
+function render() {
+  let rows, head, html;
+  if (tab === "people") {
+    rows = personRows(); head = ["Name", "Years", "Volumes", "Most senior role"];
+    html = rows.slice(0, shown).map(p => `<tr data-id="${esc(p.id)}" class="${sel === p.id ? "sel" : ""}"><td>${esc(p.n)}${p.cy.length ? ` <span class="muted small">'${esc(p.cy.join(", '"))}</span>` : ""}</td>
+      <td class="yr">${esc(span(p))}</td><td class="yr">${esc([...new Set(p.t.map(t => t[0]))].join(", "))}</td><td><span class="pill">${esc(topRole(p))}</span></td></tr>`).join("");
+  } else if (tab === "issues") {
+    rows = issueRows(); head = ["Date", "Vol.", "No.", "Masthead"];
+    html = rows.slice(0, shown).map(i => `<tr data-id="${esc(i.id)}" class="${sel === i.id ? "sel" : ""}"><td class="yr">${esc(fmtDate(i.d))}</td>
+      <td class="yr">${i.vol}</td><td class="yr">${esc(i.no)}</td><td>${esc(STATUS[i.st])}${i.st === "masthead" ? ` <span class="muted small">${i.e.length} entries</span>` : ""}</td></tr>`).join("");
+  } else {
+    rows = positionRows(); head = ["Standard title", "Role", "Years", "Listings"];
+    html = rows.slice(0, shown).map(o => `<tr data-id="${esc(o.p + "|" + o.r)}" class="${sel === o.p + "|" + o.r ? "sel" : ""}"><td>${esc(o.p)}</td>
+      <td><span class="pill">${esc(o.r)}</span></td><td class="yr">${o.y1 < 9999 ? o.y1 + (o.y2 > o.y1 ? "–" + o.y2 : "") : ""}</td><td class="yr">${o.n}</td></tr>`).join("");
+  }
+  $("head").innerHTML = head.map(h => `<th>${h}</th>`).join("");
+  $("rows").innerHTML = html;
+  $("count").textContent = `${rows.length.toLocaleString()} ${tab === "people" ? "people" : tab === "issues" ? "issues" : "titles"}`;
+  $("more").hidden = rows.length <= shown;
+}
+
+function showPerson(id) {
+  const p = byId[id]; if (!p) return;
+  const vols = {};
+  for (const t of p.t) (vols[t[0]] ||= []).push(t);
+  $("detail").innerHTML = `<h2>${esc(p.n)}</h2>
+    <div class="muted small">${p.cy.length ? "Class of '" + esc(p.cy.join(", '")) + " · " : ""}${esc(span(p))} · <span class="yrs">${esc(p.id)}</span></div>
+    ${p.v.length ? `<div class="small" style="margin-top:6px">Also printed as: ${p.v.map(esc).join("; ")}</div>` : ""}
+    <h3>Posts</h3><ul class="plain">${Object.entries(vols).map(([v, ts]) => ts.map(t => `<li><span class="yrs">Vol. ${v} · ${esc(t[1])}</span><br>
+      <b>${esc(t[2])}</b> <span class="pill">${esc(t[3])}</span><br><span class="small muted">${t[6]} issue${t[6] === 1 ? "" : "s"}:
+      <button class="link" data-issue="${esc(t[4])}">${esc(issueDate(t[4]))}</button>${t[5] !== t[4] ? ` to <button class="link" data-issue="${esc(t[5])}">${esc(issueDate(t[5]))}</button>` : ""}</span></li>`).join("")).join("")}</ul>`;
+}
+function showIssue(id) {
+  const i = issueById[id]; if (!i) return;
+  let body = "";
+  if (i.st === "masthead") {
+    let last = null; const parts = [];
+    for (const e of i.e) {
+      if (e[0] !== last) { parts.push(`<div class="sec">${esc(e[0] || "Masthead")}</div>`); last = e[0]; }
+      parts.push(`<div class="row"><span class="pos">${esc(e[1])}</span><span>${e[4] ? `<button class="link" data-person="${esc(e[4])}">${esc(e[2])}</button>` : esc(e[2])}${e[3] ? ` <span class="muted small">'${esc(e[3])}</span>` : ""}</span></div>`);
+    }
+    body = `<div class="mast">${parts.join("")}</div><p class="note">Transcribed by machine from the printed masthead; names and titles as printed. Linked names open the person's record.</p>`;
+  } else body = `<p>${esc({none: "This issue prints no staff names in its masthead.", parody: "This issue prints a parody masthead, which is not transcribed here.", unknown: "No masthead was located for this issue."}[i.st])}</p>`;
+  $("detail").innerHTML = `<h2>${esc(fmtDate(i.d))}</h2><div class="muted small">Volume ${i.vol}${i.no ? ", Number " + esc(i.no) : ""} · ${esc(i.ay)} · ${i.pp} pages · <span class="yrs">${esc(i.id)}</span></div>${body}`;
+}
+function showPosition(k) {
+  const [p, r] = k.split("|"); const forms = O.filter(o => o.p === p && o.r === r);
+  const holders = P.filter(x => x.t.some(t => t[2] === p && t[3] === r)).map(x => ({x, ys: x.t.filter(t => t[2] === p && t[3] === r).map(t => t[1])}))
+    .sort((a, b) => a.ys[0].localeCompare(b.ys[0]));
+  $("detail").innerHTML = `<h2>${esc(p)}</h2><div class="small"><span class="pill">${esc(r)}</span></div>
+    <h3>As printed</h3><div class="small">${forms.map(o => esc(o.printed) + ` <span class="muted">(${o.n})</span>`).join("; ")}</div>
+    <h3>Held by (${holders.length})</h3><ul class="plain">${holders.slice(0, 400).map(h => `<li><button class="link" data-person="${esc(h.x.id)}">${esc(h.x.n)}</button> <span class="yrs">${esc([...new Set(h.ys)].join(", "))}</span></li>`).join("")}</ul>`;
+}
+function select(id) {
+  sel = id;
+  if (tab === "people") showPerson(id); else if (tab === "issues") showIssue(id); else showPosition(id);
+  history.replaceState(null, "", "#" + (tab === "people" ? "p-" : tab === "issues" ? "i-" : "o-") + encodeURIComponent(id));
+  render();
+}
+function setTab(t) {
+  tab = t; shown = 100; sel = null;
+  for (const b of document.querySelectorAll("#tabs button")) b.setAttribute("aria-selected", b.dataset.tab === t);
+  for (const k of ["people", "issues", "positions"]) $("f-" + k).hidden = k !== t;
+  $("detail").innerHTML = `<p class="muted">Select a row to see details.</p>`;
+  render();
+}
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button[data-tab]"); if (b) setTab(b.dataset.tab); });
+$("rows").addEventListener("click", e => { const tr = e.target.closest("tr[data-id]"); if (tr) select(tr.dataset.id); });
+$("more").addEventListener("click", () => { shown += 200; render(); });
+$("detail").addEventListener("click", e => {
+  const pb = e.target.closest("[data-person]"), ib = e.target.closest("[data-issue]");
+  if (pb) { setTab("people"); select(pb.dataset.person); } else if (ib) { setTab("issues"); select(ib.dataset.issue); }
+});
+for (const id of ["p-q", "p-year", "p-vol", "i-vol", "i-q", "o-q"]) $(id).addEventListener("input", () => { shown = 100; render(); });
+
+(async () => {
+  try {
+    const [m, p, i, o] = await Promise.all(["meta", "people", "issues", "positions"].map(n => fetch(`data/${n}.json`).then(r => r.json())));
+    P = p.sort((a, b) => a.n.split(" ").at(-1).localeCompare(b.n.split(" ").at(-1)) || a.n.localeCompare(b.n)); I = i; O = o;
+    for (const x of P) byId[x.id] = x; for (const x of I) issueById[x.id] = x;
+    $("built").innerHTML = `Everyone listed on the staff of the <i>Virginia Law Weekly</i>, the student newspaper of the University of Virginia School of Law, from the paper's mastheads, 1948–2020: ${m.people.toLocaleString()} people in ${m.posts.toLocaleString()} posts across ${m.volumes} volumes and ${m.issues.toLocaleString()} issues. Updated ${esc(m.built)}.`;
+    $("n-people").textContent = P.length.toLocaleString(); $("n-issues").textContent = I.length.toLocaleString();
+    $("n-positions").textContent = new Set(O.map(x => x.p + "|" + x.r)).size;
+    const vols = [...new Set(I.map(x => x.vol))].sort((a, b) => a - b);
+    for (const sid of ["p-vol", "i-vol"]) $(sid).insertAdjacentHTML("beforeend", vols.map(v => { const ays = [...new Set(I.filter(x => x.vol === v).map(x => x.ay).filter(Boolean))]; return `<option value="${v}">Vol. ${v}${ays.length ? " (" + ays.join(", ") + ")" : ""}</option>`; }).join(""));
+    chips($("p-roles"), f.proles, ROLES); chips($("o-roles"), f.oroles, ROLES); chips($("i-status"), f.istatus, Object.keys(STATUS), STATUS);
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h.startsWith("i-")) { setTab("issues"); select(h.slice(2)); } else if (h.startsWith("o-")) { setTab("positions"); select(h.slice(2)); }
+    else { render(); if (h.startsWith("p-")) select(h.slice(2)); }
+  } catch (err) { $("built").textContent = "Could not load the data: " + err; }
+})();
+}
+</script>
+</body>
+</html>
