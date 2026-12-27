@@ -14,6 +14,7 @@ Compiled by the Arthur J. Morris Law Library.
 | `docs/data/people.json` | The same, grouped by person |
 | `docs/data/issues.json` | Every issue: volume, number, date, academic year, and its masthead as transcribed text |
 | `docs/data/positions.json` | Each printed title with its standard title and role |
+| `docs/m/` | Each issue's masthead as clipped from the printed page (PNG, 700 px wide), shown below the transcription |
 | `docs/index.html` | The browsable page |
 
 Issue ids are dates (`vlw-1957-09-26`), because the paper occasionally printed the same volume and number on two issues. Person ids (`vlw-staff-00041`) are stable.
@@ -26,7 +27,7 @@ Issue ids are dates (`vlw-1957-09-26`), because the paper occasionally printed t
 
 **Left out:** parody mastheads (the April Fools and other joke issues), joke titles and sections, pseudonymous columns ("Vanguard", "The Raven"), and advisory boards of non-students (the *DICTA* Board of Advisors). Names, titles and class years are given as the paper printed them, including its own misprints; obvious misprints are merged under the correct form, with every printed form kept.
 
-**Not published here:** no copies of the newspaper of any kind. The transcribed masthead text is the only part of the paper reproduced.
+**Not published here:** no full pages, issues or PDFs of the newspaper. The masthead of each issue, as text and as a clipped image, is the only part of the paper reproduced.
 
 ## Known limits
 
